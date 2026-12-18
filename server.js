@@ -42,17 +42,24 @@ const HALL = 'XAULAX01'; // ruang bersama untuk daftar pemain online dan undanga
 const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 8192 });
 
 wss.on('connection', ws => {
-  let room = null, code = '', id = null, count = 0;
+  let room = null, code = '', id = null, count = 0, vcount = 0, prefix = null;
   ws.alive = true;
   ws.on('pong', () => { ws.alive = true; });
   ws.on('error', () => {});
-  const budget = setInterval(() => { count = 0; }, 1000);
+  const budget = setInterval(() => { count = 0; vcount = 0; }, 1000);
   const others = msg => {
     const s = JSON.stringify(msg);
     for (const [k, c] of room) if (k !== id && c.ws.readyState === 1) c.ws.send(s);
   };
 
-  ws.on('message', raw => {
+  ws.on('message', (raw, isBinary) => {
+    // suara: paket biner kecil, diteruskan ke pemain lain di ruang yang sama dengan id pengirim di depannya
+    if (isBinary) {
+      if (!room || code === HALL || ++vcount > 40 || raw.length < 3 || raw.length > 2400) return;
+      const out = Buffer.concat([prefix, raw]);
+      for (const [k, c] of room) if (k !== id && c.ws.readyState === 1 && c.ws.bufferedAmount < 65536) c.ws.send(out, { binary: true });
+      return;
+    }
     if (++count > 80) return; // batasi spam
     let m;
     try { m = JSON.parse(raw); } catch { return; }
@@ -63,7 +70,7 @@ wss.on('connection', ws => {
       room = rooms.get(code) || new Map();
       if (room.size >= (code === HALL ? 300 : MAX_IN_ROOM)) { room = null; return ws.close(); }
       rooms.set(code, room);
-      id = crypto.randomBytes(8).toString('hex');
+      id = crypto.randomBytes(8).toString('hex'); prefix = Buffer.from(id, 'hex');
       const peers = [...room].map(([k, c]) => [k, c.presence]);
       room.set(id, { ws, presence: {} });
       ws.send(JSON.stringify({ id, peers }));
