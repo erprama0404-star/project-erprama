@@ -143,7 +143,7 @@ input[type=range]{width:100%;height:34px;accent-color:#ff3148}
     <div class="cut" id="tips"><svg class="ic"><use href="#i-info"/></svg><p class="help"><b>HP:</b> kiri untuk jalan, geser kanan untuk melihat, tombol merah menembak.<br><b>Komputer:</b> WASD, mouse, klik kanan bidik, spasi lompat, Shift lari, C jongkok, Z tiarap, G granat, R isi ulang, F obat, E naik jip, V mikrofon, 1–4 senjata.</p></div>
   </div></div>
 </div></section>
-<section id="news" class="screen dlg" hidden><div class="panel"><div class="card"><h2>Kabar terbaru</h2><ul><li>Lima karakter baru yang jauh lebih detail: Kirana, Arga, Dirga, Baja-07, dan Sari.</li><li>Sekarang bisa dimainkan sampai 8 pemain dalam satu pertandingan.</li><li>Obrolan suara di ruang dan saat bermain: tombol mikrofon dan speaker (di komputer tekan V). Hanya di website game.</li><li>Tampilan beranda baru: langit senja, panel kaca, dan foto map baru.</li><li>Semua map tampil dengan grafik baru dari Semua_Map_Erprama: bangunan, pohon, mobil, dan tekstur baru, tabrakan ikut menyesuaikan.</li><li>Game kini mendatar dan bisa dipasang sebagai aplikasi (tombol unduh kuning di atas).</li><li>Sembilan karakter baru yang lebih detail, dengan warna tim mengikuti warna pemain.</li><li>Map baru Kota Perang: sangat luas, empat musim, dan jip yang bisa dikendarai.</li><li>Daftar pemain online tampil di menu dan bisa langsung diajak.</li><li>Tombol layar penuh di menu dan di dalam pertandingan.</li><li>Undang teman lewat link, WhatsApp, atau langsung ke pemain yang sedang online.</li><li>Letak, ukuran, dan kejelasan tombol bisa kamu atur di Pengaturan.</li><li>Tampilan pertandingan baru, plus lari, tiarap, granat, dan menu jeda.</li><li>Tampilan menu baru bergaya Project Erprama.</li><li>Level, koin, dan berlian sekarang dihitung dari pertandinganmu.</li><li>Sembilan karakter: manusia, robot, dan mutan.</li><li>Obrolan lobi, tombol menunduk, dan isi ulang.</li></ul><button class="blue" data-close>Tutup</button></div></div></section>
+<section id="news" class="screen dlg" hidden><div class="panel"><div class="card"><h2>Kabar terbaru</h2><ul><li>Karakter tidak lagi memegang senjata, dan bisa diputar dengan menggeser layar saat memilih karakter.</li><li>Lima karakter baru yang jauh lebih detail: Kirana, Arga, Dirga, Baja-07, dan Sari.</li><li>Sekarang bisa dimainkan sampai 8 pemain dalam satu pertandingan.</li><li>Obrolan suara di ruang dan saat bermain: tombol mikrofon dan speaker (di komputer tekan V). Hanya di website game.</li><li>Tampilan beranda baru: langit senja, panel kaca, dan foto map baru.</li><li>Semua map tampil dengan grafik baru dari Semua_Map_Erprama: bangunan, pohon, mobil, dan tekstur baru, tabrakan ikut menyesuaikan.</li><li>Game kini mendatar dan bisa dipasang sebagai aplikasi (tombol unduh kuning di atas).</li><li>Sembilan karakter baru yang lebih detail, dengan warna tim mengikuti warna pemain.</li><li>Map baru Kota Perang: sangat luas, empat musim, dan jip yang bisa dikendarai.</li><li>Daftar pemain online tampil di menu dan bisa langsung diajak.</li><li>Tombol layar penuh di menu dan di dalam pertandingan.</li><li>Undang teman lewat link, WhatsApp, atau langsung ke pemain yang sedang online.</li><li>Letak, ukuran, dan kejelasan tombol bisa kamu atur di Pengaturan.</li><li>Tampilan pertandingan baru, plus lari, tiarap, granat, dan menu jeda.</li><li>Tampilan menu baru bergaya Project Erprama.</li><li>Level, koin, dan berlian sekarang dihitung dari pertandinganmu.</li><li>Sembilan karakter: manusia, robot, dan mutan.</li><li>Obrolan lobi, tombol menunduk, dan isi ulang.</li></ul><button class="blue" data-close>Tutup</button></div></div></section>
 <section id="setg" class="screen dlg" hidden><div class="panel"><div class="card"><h2>Pengaturan</h2>
   <label><span>Kecepatan membidik <b id="vSens"></b></span><input type="range" id="rSens" min="30" max="250" step="10"></label>
   <label><span>Suara <b id="vVol"></b></span><input type="range" id="rVol" min="0" max="100" step="5"></label>
@@ -186,7 +186,7 @@ claude-share button{width:100%}
 #cn{font-size:32px}
 @media(min-aspect-ratio:1/1){#char .panel{margin:auto 0 auto auto;width:min(370px,50%)}}
 </style>
-<section id="char" class="screen" hidden><div class="panel"><div class="card">
+<section id="char" class="screen" hidden><div class="pvhint" aria-hidden="true"><svg class="ic"><use href="#i-swap"/></svg>Geser untuk memutar karakter</div><div class="panel"><div class="card">
   <div><h2 id="cn"></h2><p class="help" id="cd"></p></div>
   <div class="ch3" id="cs" role="group" aria-label="Jenis karakter"></div><div class="ch3" id="cp" role="group" aria-label="Karakter"></div>
   <p class="help">Semua karakter sama kuat, bedanya hanya tampilan.</p>
@@ -476,6 +476,10 @@ claude-share button{width:100%}
 @media (min-aspect-ratio:1/1) and (min-height:521px){#slots{display:grid;grid-template-columns:1fr 1fr;gap:6px}#slots li small{display:none}}
 </style>
 <style>#cp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#cp button{padding:4px 2px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+<style>body.pvon #cv,#char{touch-action:none;cursor:grab}body.pvon #cv:active{cursor:grabbing}#char .panel{cursor:auto}
+.pvhint{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:14px;display:flex;align-items:center;gap:7px;padding:6px 12px 6px 9px;border-radius:16px;background:#0b1030b3;border:1px solid #ffffff33;font-size:14px;font-weight:700;pointer-events:none;white-space:nowrap}
+.pvhint .ic{width:18px;height:18px}
+@media (orientation:portrait){.pvhint{left:50%;transform:translateX(-50%);bottom:auto;top:calc(env(safe-area-inset-top) + 14px)}}</style>
 <section id="rot" class="screen" hidden><div class="rbox"><svg class="ic rph"><use href="#i-rot"/></svg>
   <b>Putar HP ke posisi mendatar</b><p class="help">Game ini dibuat untuk layar mendatar. Ketuk di mana saja untuk memutar otomatis.</p>
   <button class="main" id="rotGo">Putar sekarang</button><button id="rotNo">Tetap tegak</button></div></section>
@@ -1036,7 +1040,7 @@ async function chFetch(){try{if(!window.DecompressionStream)return;let r=await f
 function skBody(i,ch){const K=CHK[ch],o=new T3.Group(),tor=new T3.Bone(),lL=new T3.Bone(),lR=new T3.Bone(),up=new T3.Bone();
   lL.position.set(-.1,CHY[0],0);lR.position.set(.1,CHY[0],0);up.position.set(0,CHY[1],0);o.add(tor,lL,lR,up);
   const m=new T3.SkinnedMesh(K.geo,K.mat);m.frustumCulled=false;o.add(m);o.updateMatrixWorld(true);m.bind(new T3.Skeleton([tor,lL,lR,up]));
-  const h=CHAND[ch]||CHAND[0],gun=new T3.Mesh(GUN[0],VC);gun.position.set(h[0],h[1]-CHY[1],h[2]-.06);const fl=new T3.Mesh(flashG,flashM);up.add(gun,fl);
+  const h=CHAND[ch]||CHAND[0],gun=new T3.Mesh(GUN[0],VC);gun.position.set(h[0],h[1]-CHY[1],h[2]-.06);const fl=new T3.Mesh(flashG,flashM);fl.visible=false;fl.position.set(gun.position.x,gun.position.y+.06,gun.position.z-.5);const hold=new T3.Object3D();hold.visible=false;hold.add(gun);up.add(hold,fl);
   const blob=new T3.Group(),sh=new T3.Mesh(new T3.CircleGeometry(.42,20).rotateX(-Math.PI/2),new T3.MeshBasicMaterial({color:'#000',transparent:true,opacity:.28,depthWrite:false})),
     rg=new T3.Mesh(new T3.RingGeometry(.36,.46,28).rotateX(-Math.PI/2),new T3.MeshBasicMaterial({color:COL[i],transparent:true,opacity:.8,depthWrite:false}));sh.position.y=.03;rg.position.y=.035;blob.add(sh,rg);o.add(blob);
   return Object.assign(o,{legs:[lL,lR],tor,up,gun,vest:new T3.Object3D(),fl,blob,ch,hy:CHY[0],uy:CHY[1]})}
@@ -1377,7 +1381,7 @@ function world(t,dt){
   if(v){const ads=mineV?I.ads:0;aimK+=(ads-aimK)*Math.min(1,dt*14);zoom=aimK;const f=mineV&&v.w===3?.2:.68,fv=2*Math.atan(Math.tan(base*Math.PI/360)*(1+(f-1)*zoom))*180/Math.PI;cam.fov=fv;
     const by=mineV&&I.gnd?Math.sin(bob*2)*.025*(1-zoom*.8):0;v.vz=v.vz===undefined||Math.abs(v.vz-v.z)>30?v.z:v.vz+(v.z-v.vz)*Math.min(1,dt*22);
     cam.position.set(X(v.x),(v.al?v.vz+eyeZ(v):60)*U+by,X(v.y));cam.rotation.set(v.al?v.b:-.5,-v.a-Math.PI/2,0);if(v.al&&v.car>=0)chase(v)}
-  else if(mode==='char'&&pv){const wide=vw>vh;cam.fov=wide?42:50;cam.position.set(0,61.5,-4.6);cam.lookAt(wide?-1.15:0,wide?60.95:60.15,0);pv.rotation.y+=dt*.7;pose(pv,0,0,0)}
+  else if(mode==='char'&&pv){const wide=vw>vh;cam.fov=wide?42:50;cam.position.set(0,61.5,-4.6);cam.lookAt(wide?-1.15:0,wide?60.95:60.15,0);if(!pvDrag&&performance.now()-pvHold>2500)pv.rotation.y+=dt*.5;pose(pv,0,0,0)}
   else{cam.fov=base-8;orbit+=dt*(matchMedia('(prefers-reduced-motion:reduce)').matches?0:.05);const r=map.k===5?92:map.k===3?53:46;cam.position.set(Math.cos(orbit)*r,map.k===5?21:map.k===3?24:13,Math.sin(orbit)*r);cam.lookAt(0,1,0)}
   cam.updateProjectionMatrix();wg.sky.position.copy(cam.position);wg.sky.position.y=0;if(map.k===5)warMood(dt);drawCars(v);engine();
   // pemain
@@ -1577,9 +1581,16 @@ function setCh(i){chr=i;try{localStorage.setItem('erprama-karakter',i)}catch(_){
   $('cn').textContent=CH[i].n;$('cd').textContent=CH[i].d;[...$('cp').children].forEach((b,j)=>{b.textContent=CH[j].n;b.className=j===i?'on':''});
   for(const id of['bChar1','bChar2']){const b=$(id),s=document.createElement('span'),m=document.createElement('small');s.textContent='Karakter: '+CH[i].n;m.append(icon('swap'),'Ganti');b.replaceChildren(icon('mask'),s,m)}
   if(mode==='char'){const ry=pv?pv.rotation.y:.35;closePv();const L=net?members().findIndex(p=>p.peer===mine()):0;pv=bodyM(clamp(L,0,MAXP-1),i);pv.position.y=60;pv.rotation.y=ry;scene.add(pv);const g=new Geo(0);g.cyl(0,59.85,0,1.05,.3,'#fff6dd',28);g.cyl(0,59.72,0,1.25,.3,'#12343b',28);pv.pod=new T3.Mesh(g.build(),VC);scene.add(pv.pod);push(true)}}
-function openCh(){mode='char';show('char');setCh(chr)}
+let pvDrag=null,pvHold=0;
+// putar pratinjau: sentuhan bisa jatuh ke kanvas 3D atau ke layar pilih karakter, jadi dengarkan di jendela
+addEventListener('pointerdown',e=>{if(mode!=='char'||!pv||e.target.closest('.panel,button,input,.pvhint'))return;pvDrag={x:e.clientX,r:pv.rotation.y,id:e.pointerId};pvHold=performance.now()},true);
+addEventListener('pointermove',e=>{if(!pvDrag||!pv||e.pointerId!==pvDrag.id)return;pv.rotation.y=pvDrag.r+(e.clientX-pvDrag.x)*.013;pvHold=performance.now();e.preventDefault()},{capture:true,passive:false});
+{const end=e=>{if(pvDrag&&e.pointerId===pvDrag.id){pvDrag=null;pvHold=performance.now()}};addEventListener('pointerup',end,true);addEventListener('pointercancel',end,true)}
+addEventListener('touchmove',e=>{if(pvDrag)e.preventDefault()},{passive:false});
+addEventListener('keydown',e=>{if(mode!=='char'||!pv||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){pv.rotation.y+=e.key==='ArrowLeft'?-.25:.25;pvHold=performance.now()}});
+function openCh(){mode='char';show('char');document.body.classList.add('pvon');setCh(chr)}
 $('bChar1').onclick=$('bChar2').onclick=openCh;
-$('bCharOk').onclick=()=>{closePv();mode=net?'lobby':'home';$('slots').dataset.s='';show(mode);push(true)};
+$('bCharOk').onclick=()=>{document.body.classList.remove('pvon');closePv();mode=net?'lobby':'home';$('slots').dataset.s='';show(mode);push(true)};
 
 /* ---------- Profil dan pengaturan (tersimpan di perangkat ini) ---------- */
 const load=(k,d)=>{try{const o=JSON.parse(localStorage.getItem(k))||{};for(const f in d)if(Number.isFinite(o[f])&&o[f]>=0)d[f]=o[f]}catch(_){}return d},save=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(_){}};
@@ -1592,10 +1603,10 @@ function showOpt(){$('rSens').value=opt.sens;$('rVol').value=opt.vol;$('vSens').
 ['Otomatis','Hemat','Tajam'].forEach((t,i)=>btn('qual',t,()=>{opt.q=i;applyQ();showOpt()}));
 $('rSens').oninput=e=>{opt.sens=+e.target.value;showOpt()};$('rVol').oninput=e=>{opt.vol=+e.target.value;showOpt()};$('rVol').onchange=()=>{audio();snd('pick',1)};
 const dlg=(id,on)=>{$(id).hidden=!on;if(on)$(id).querySelector('[data-close]').focus({preventScroll:true})};
-$('bSet').onclick=()=>{showOpt();dlg('setg',1)};$('bNews').onclick=()=>{dlg('news',1);$('dot').hidden=true;try{localStorage.setItem('erprama-kabar','16')}catch(_){}};
+$('bSet').onclick=()=>{showOpt();dlg('setg',1)};$('bNews').onclick=()=>{dlg('news',1);$('dot').hidden=true;try{localStorage.setItem('erprama-kabar','17')}catch(_){}};
 for(const id of['news','setg','inv'])$(id).onclick=e=>{if(e.target===$(id)||e.target.closest('[data-close]'))dlg(id,0)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&edit){closeEd(false);return}if(e.key==='Escape'){dlg('inv',0);if(menu&&$('setg').hidden)closeMenu();dlg('news',0);dlg('setg',0)}});
-$('nick').addEventListener('input',showProf);try{$('dot').hidden=localStorage.getItem('erprama-kabar')==='16'}catch(_){}
+$('nick').addEventListener('input',showProf);try{$('dot').hidden=localStorage.getItem('erprama-kabar')==='17'}catch(_){}
 opt.q=Math.min(2,opt.q|0);opt.sens=clamp(opt.sens,30,250);opt.vol=clamp(opt.vol,0,100);applyQ();showProf();
 
 /* ---------- Suara ---------- */
