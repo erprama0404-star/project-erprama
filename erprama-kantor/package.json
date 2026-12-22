@@ -7,6 +7,9 @@
   "author": "Erprama",
   "license": "UNLICENSED",
   "main": "main.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "devDependencies": {
     "@tiptap/core": "^3.35.3",
     "@tiptap/extension-highlight": "^3.35.3",

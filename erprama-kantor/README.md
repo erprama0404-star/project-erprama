@@ -10,7 +10,13 @@ Aplikasi mandiri, tidak berafiliasi dengan Microsoft.
 
 `.naskah` dan `.lembar` adalah format asli yang menyimpan semuanya secara utuh.
 
-## Membuat installer
+## Installer lewat GitHub Actions
+
+Setiap push ke `main`, GitHub membuat installer di Windows, lalu mengujinya (pasang, buka, copot).
+Untuk menjalankannya manual: tab **Actions** → **Build installer Windows** → **Run workflow**.
+Hasilnya ada di bagian **Artifacts** pada halaman run, disimpan 30 hari. Perlu login GitHub untuk mengunduh.
+
+## Membuat installer sendiri
 
 Perlu Node.js 22 atau lebih baru.
 
