@@ -3,6 +3,9 @@ name: Build installer Windows
 on:
   push:
     branches: [main]
+    paths:
+      - 'erprama-kantor/**'
+      - '.github/workflows/build-windows.yml'
   workflow_dispatch:
 
 permissions:

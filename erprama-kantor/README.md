@@ -12,7 +12,7 @@ Aplikasi mandiri, tidak berafiliasi dengan Microsoft.
 
 ## Installer lewat GitHub Actions
 
-Setiap push ke `main`, GitHub membuat installer di Windows, lalu mengujinya (pasang, buka, copot).
+Setiap push ke `main` yang mengubah `erprama-kantor/` atau file workflow-nya, GitHub membuat installer di Windows, lalu mengujinya (pasang, buka, copot).
 Untuk menjalankannya manual: tab **Actions** → **Build installer Windows** → **Run workflow**.
 Hasilnya ada di bagian **Artifacts** pada halaman run, disimpan 30 hari. Perlu login GitHub untuk mengunduh.
 
