@@ -1,0 +1,9 @@
+#!/usr/bin/env node
+// Pengganti wine khusus untuk build ini. electron-builder memanggil wine hanya agar installer
+// mengeluarkan uninstaller-nya; pembaca NSIS bawaan electron-builder bisa mengambilnya langsung.
+const path = require('path'), fs = require('fs');
+const exe = process.argv.slice(2).find(a => /Setup.*\.exe$/i.test(a));
+if (!exe) { if (process.argv.includes('--version')) { console.log('wine-9.0'); process.exit(0); } console.error('Pengganti wine ini hanya untuk mengambil uninstaller'); process.exit(1); }
+const { UninstallerReader } = require(path.resolve(__dirname, '../../node_modules/app-builder-lib/out/targets/nsis/nsisUtil.js'));
+const out = path.join(path.dirname(exe), path.basename(exe, 'exe') + '__uninstaller.exe');
+UninstallerReader.exec(exe, out).then(() => { if (fs.statSync(out).size < 50000) throw new Error('Uninstaller tidak lengkap'); }).catch(e => { console.error(e); process.exit(1); });

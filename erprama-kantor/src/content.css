@@ -1,0 +1,24 @@
+.ProseMirror, .naskah-cetak { font-family: Arial, "Liberation Sans", sans-serif; font-size: 11pt; line-height: 1.3225; color: #111; overflow-wrap: break-word; white-space: pre-wrap; word-break: normal; font-variant-ligatures: none; tab-size: 48px; }
+.ProseMirror, .naskah-cetak { display: flex; flex-direction: column; }
+.ProseMirror > *, .naskah-cetak > * { flex: none; }
+.ProseMirror p, .naskah-cetak p { margin: 0 0 8pt; min-height: 1em; }
+.ProseMirror h1, .naskah-cetak h1 { font-size: 20pt; margin: 12pt 0 6pt; line-height: 1.15; font-weight: 700; }
+.ProseMirror h2, .naskah-cetak h2 { font-size: 16pt; margin: 10pt 0 5pt; line-height: 1.15; font-weight: 700; }
+.ProseMirror h3, .naskah-cetak h3 { font-size: 13pt; margin: 8pt 0 4pt; line-height: 1.15; font-weight: 700; }
+.ProseMirror ul, .ProseMirror ol, .naskah-cetak ul, .naskah-cetak ol { margin: 0 0 8pt; padding-left: 48px; }
+.ProseMirror li > p, .naskah-cetak li > p { margin: 0 0 2pt; }
+.ProseMirror li > ul, .ProseMirror li > ol, .naskah-cetak li > ul, .naskah-cetak li > ol { margin: 0; }
+.ProseMirror blockquote, .naskah-cetak blockquote { margin: 0 0 8pt; padding: 0 0 0 14px; border-left: 3px solid #b9bfd0; color: #444b61; }
+.ProseMirror pre, .naskah-cetak pre { margin: 0 0 8pt; padding: 8px 10px; background: #f1f2f6; font: 10pt Consolas, "Liberation Mono", monospace; white-space: pre-wrap; }
+.ProseMirror hr, .naskah-cetak hr { border: 0; border-top: 1px solid #7d849b; margin: 8pt 0; width: 100%; height: 0; }
+.ProseMirror table, .naskah-cetak table { border-collapse: collapse; table-layout: fixed; width: 100%; margin: 0 0 8pt; }
+.ProseMirror td, .ProseMirror th, .naskah-cetak td, .naskah-cetak th { border: 1px solid #555c70; padding: 4px 7px; vertical-align: top; text-align: left; position: relative; font-weight: inherit; }
+.ProseMirror th, .naskah-cetak th { font-weight: 700; }
+.ProseMirror td > p, .ProseMirror th > p, .naskah-cetak td > p, .naskah-cetak th > p { margin: 0; }
+.ProseMirror img, .naskah-cetak img { max-width: 100%; height: auto; vertical-align: bottom; }
+.ProseMirror a, .naskah-cetak a { color: #1450b8; text-decoration: underline; }
+.naskah-cetak tr, .naskah-cetak img { break-inside: avoid; }
+.naskah-cetak .pagebreak { break-after: page; height: 0; }
+.naskah-cetak { display: block; }
+.naskah-cetak > * { overflow: visible; }
+.naskah-cetak table { width: calc(100% - 1px) !important; }
