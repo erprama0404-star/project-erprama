@@ -41,8 +41,7 @@
     "lucide": "^1.95.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "rxjs": "^7.8.2",
-    "tiptap-pagination-plus": "^3.1.0"
+    "rxjs": "^7.8.2"
   },
   "scripts": {
     "build": "node build.mjs && node lisensi.mjs",
