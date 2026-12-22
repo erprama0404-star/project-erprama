@@ -1,6 +1,6 @@
 {
-  "name": "erprama-kantor",
-  "productName": "Erprama Kantor",
+  "name": "erprama-dokumen",
+  "productName": "Erprama Dokumen",
   "version": "1.0.0",
   "private": true,
   "description": "Aplikasi dokumen dan spreadsheet untuk laptop, bisa dipakai tanpa internet",

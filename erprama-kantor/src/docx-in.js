@@ -1,6 +1,6 @@
 // .docx -> JSON Naskah. Membaca XML langsung agar huruf, warna, dan perataan tetap terbawa.
 import JSZip from 'jszip';
-import { defaultPage, SIZES } from './page.js';
+import { defaultPage, SIZES, isOwn } from './page.js';
 const kids = (e, n) => e ? [...e.children].filter(c => c.localName === n) : [];
 const kid = (e, ...path) => path.reduce((x, n) => x && [...x.children].find(c => c.localName === n), e);
 const at = (e, n) => e ? ([...e.attributes].find(a => a.localName === n)?.value ?? null) : null;
@@ -14,7 +14,7 @@ export async function fromDocx(bytes) {
   const doc = await xml('word/document.xml'); if (!doc) throw new Error('Ini bukan berkas .docx yang sah');
   const relsX = await xml('word/_rels/document.xml.rels'), rels = {};
   for (const r of relsX?.children || []) rels[at(r, 'Id')] = at(r, 'Target');
-  const core = await xml('docProps/core.xml'), own = kid(core, 'lastModifiedBy')?.textContent === 'Erprama Kantor';
+  const core = await xml('docProps/core.xml'), own = isOwn(kid(core, 'lastModifiedBy')?.textContent);
   const themeX = await xml('word/theme/theme1.xml'), fonts = themeX ? { major: at(themeX.querySelector('majorFont > latin') || [...themeX.getElementsByTagNameNS('*', 'majorFont')][0]?.children[0], 'typeface'), minor: at([...themeX.getElementsByTagNameNS('*', 'minorFont')][0]?.children[0], 'typeface') } : {};
 
   const rp = e => { // properti huruf

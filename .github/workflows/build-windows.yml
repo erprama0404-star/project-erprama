@@ -50,7 +50,7 @@ jobs:
         id: cek
         run: |
           $versi = (Get-Content package.json -Raw | ConvertFrom-Json).version
-          $nama = "Erprama-Kantor-Setup-$versi.exe"
+          $nama = "Erprama-Dokumen-Setup-$versi.exe"
           $file = Get-Item "release/$nama" -ErrorAction Stop
           if ($file.Length -lt 50MB) { throw "Installer terlalu kecil: $($file.Length) byte" }
           "nama=$nama" >> $env:GITHUB_OUTPUT
@@ -71,7 +71,7 @@ jobs:
         run: |
           $p = Start-Process "release/${{ steps.cek.outputs.nama }}" -ArgumentList '/S', '/currentuser' -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Pemasangan gagal, kode $($p.ExitCode)" }
-          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Erprama Kantor.exe' | Select-Object -First 1
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Erprama Dokumen.exe' | Select-Object -First 1
           if (-not $exe) { throw 'Aplikasi tidak ditemukan setelah dipasang' }
           Write-Host "Terpasang di $($exe.DirectoryName)"
 
@@ -84,12 +84,12 @@ jobs:
             $judul = $app.MainWindowTitle
             if ($judul) { break }
           }
-          if ($judul -ne 'Erprama Kantor') { throw "Jendela aplikasi tidak muncul (judul: '$judul')" }
+          if ($judul -ne 'Erprama Dokumen') { throw "Jendela aplikasi tidak muncul (judul: '$judul')" }
           Write-Host "Jendela terbuka: $judul"
           Stop-Process -Id $app.Id -Force
           Start-Sleep -Seconds 3
 
-          $copot = Join-Path $exe.DirectoryName 'Uninstall Erprama Kantor.exe'
+          $copot = Join-Path $exe.DirectoryName 'Uninstall Erprama Dokumen.exe'
           Start-Process $copot -ArgumentList '/S', '/currentuser' -Wait
           foreach ($i in 1..30) { if (-not (Test-Path $exe.FullName)) { break }; Start-Sleep -Seconds 1 }
           if (Test-Path $exe.FullName) { throw 'Aplikasi masih ada setelah dicopot' }

@@ -1,6 +1,6 @@
 {
-  "appId": "id.erprama.kantor",
-  "productName": "Erprama Kantor",
+  "appId": "id.erprama.dokumen",
+  "productName": "Erprama Dokumen",
   "copyright": "Copyright © 2026 Erprama",
   "directories": {
     "output": "release",
@@ -35,8 +35,8 @@
     "allowToChangeInstallationDirectory": true,
     "createDesktopShortcut": true,
     "createStartMenuShortcut": true,
-    "shortcutName": "Erprama Kantor",
-    "artifactName": "Erprama-Kantor-Setup-${version}.${ext}",
+    "shortcutName": "Erprama Dokumen",
+    "artifactName": "Erprama-Dokumen-Setup-${version}.${ext}",
     "installerLanguages": [
       "id_ID",
       "en_US"

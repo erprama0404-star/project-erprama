@@ -1,6 +1,7 @@
 // Penerjemah antara buku kerja Lembar (snapshot Univer) dan .xlsx (ExcelJS).
 import ExcelJS from 'exceljs';
-export const APP = 'Erprama Kantor';
+import { isOwn } from './page.js';
+export const APP = 'Erprama Dokumen';
 const BORDER = [null, 'thin', 'hair', 'dotted', 'dashed', 'dashDot', 'dashDotDot', 'double', 'medium', 'mediumDashed', 'mediumDashDot', 'mediumDashDotDot', 'slantDashDot', 'thick'];
 const HT = { 1: 'left', 2: 'center', 3: 'right', 4: 'justify', 6: 'distributed' }, VT = { 1: 'top', 2: 'middle', 3: 'bottom' };
 const flip = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [v, +k]));
@@ -97,7 +98,7 @@ function themeOf(wb) { const x = wb._themes?.theme1; if (!x) return THEME; const
 const tint = (h, t) => t ? h.match(/../g).map(x => { const v = parseInt(x, 16); return Math.round(t < 0 ? v * (1 + t) : v + (255 - v) * t).toString(16).padStart(2, '0'); }).join('') : h;
 export async function fromXlsx(bytes) {
   const wb = new ExcelJS.Workbook(); await wb.xlsx.load(bytes);
-  const th = themeOf(wb), own = wb.lastModifiedBy === APP, col = c => { if (!c) return; const h = c.argb ? c.argb.slice(-6) : c.theme != null ? tint(th[c.theme] || '000000', c.tint) : c.indexed != null ? INDEXED[c.indexed] : null; return h ? '#' + h.toLowerCase() : undefined; };
+  const th = themeOf(wb), own = isOwn(wb.lastModifiedBy), col = c => { if (!c) return; const h = c.argb ? c.argb.slice(-6) : c.theme != null ? tint(th[c.theme] || '000000', c.tint) : c.indexed != null ? INDEXED[c.indexed] : null; return h ? '#' + h.toLowerCase() : undefined; };
   const snap = { id: 'buku', name: 'Buku', appVersion: '1', sheetOrder: [], styles: {}, sheets: {}, resources: [] }, seen = new Map(), dv = {}, cf = {}, fl = {}, images = {}; let uid = 0, no = 0;
   const styleIn = c => {
     const s = {}, f = c.font || {}, a = c.alignment || {}, b = c.border || {}, p = c.fill;

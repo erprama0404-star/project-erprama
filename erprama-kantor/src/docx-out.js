@@ -1,7 +1,7 @@
 // JSON Naskah -> .docx
 import { AlignmentType, BorderStyle, Document, ExternalHyperlink, Footer, Header, HeadingLevel, ImageRun, LevelFormat, LineRuleType, PageBreak, PageNumber, PageOrientation, Packer, Paragraph, ShadingType, Table, TableCell, TableLayoutType, TableRow, TabStopType, TextRun, WidthType } from 'docx';
 import { pageGeometry, SIZES } from './page.js';
-export const APP = 'Erprama Kantor';
+export const APP = 'Erprama Dokumen';
 const TW = 15, hex = c => { if (!c) return undefined; if (/^#[0-9a-f]{6}$/i.test(c)) return c.slice(1).toUpperCase(); if (/^#[0-9a-f]{3}$/i.test(c)) return [...c.slice(1)].map(x => x + x).join('').toUpperCase(); const m = c.match(/^rgba?\((\d+)[, ]+(\d+)[, ]+(\d+)/); return m ? m.slice(1).map(x => (+x).toString(16).padStart(2, '0')).join('').toUpperCase() : undefined; };
 const halfPt = s => { const n = parseFloat(s); return n ? Math.round((/px$/.test(s) ? n * 0.75 : n) * 2) : undefined; };
 const ALIGN = { left: AlignmentType.LEFT, center: AlignmentType.CENTER, right: AlignmentType.RIGHT, justify: AlignmentType.JUSTIFIED };

@@ -1,4 +1,4 @@
-# Erprama Kantor
+# Erprama Dokumen
 
 Aplikasi laptop untuk dokumen (**Naskah**) dan spreadsheet (**Lembar**). Bekerja tanpa internet.
 Aplikasi mandiri, tidak berafiliasi dengan Microsoft.
@@ -23,7 +23,7 @@ Perlu Node.js 22 atau lebih baru.
 ```bash
 npm install
 npm start            # mencoba tanpa memasang
-npm run installer    # hasil: release/Erprama-Kantor-Setup-1.0.0.exe
+npm run installer    # hasil: release/Erprama-Dokumen-Setup-1.0.0.exe
 ```
 
 Di Linux pakai `npm run installer:linux` (tidak perlu wine). `npm run uji` memerlukan Playwright;

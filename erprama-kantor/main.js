@@ -1,4 +1,4 @@
-// Proses utama Erprama Kantor: jendela, berkas, cetak/PDF, dan pemulihan otomatis.
+// Proses utama Erprama Dokumen: jendela, berkas, cetak/PDF, dan pemulihan otomatis.
 const { app, BrowserWindow, Menu, dialog, ipcMain, shell, session } = require('electron');
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 
@@ -45,7 +45,7 @@ function baseWindow(opts) {
 }
 function openHome() {
   if (home) { home.show(); home.focus(); return; }
-  home = baseWindow({ width: 980, height: 680, minWidth: 720, minHeight: 520, title: 'Erprama Kantor' });
+  home = baseWindow({ width: 980, height: 680, minWidth: 720, minHeight: 520, title: 'Erprama Dokumen' });
   home.on('closed', () => { home = null; });
   home.loadFile(path.join(DIST, 'home.html'));
 }
@@ -111,7 +111,7 @@ handle('recovery-save', (e, data) => { const s = S(e); if (s.dirty) writeAtomic(
 handle('save-target', async (e, { as, lossy }) => {
   const s = S(e), K = KINDS[s.kind]; let target = as ? null : s.path;
   if (target && s.foreign && extOf(target) !== K.ext[1]) {
-    const r = await dialog.showMessageBox(s.win, { type: 'warning', message: 'Berkas ini dibuat di aplikasi lain', detail: 'Beberapa hal yang belum didukung Erprama Kantor (misalnya makro, grafik, atau catatan kaki) akan hilang jika berkas aslinya ditimpa. Lebih aman menyimpan salinan.', buttons: ['Simpan salinan', 'Timpa berkas asli', 'Batal'], defaultId: 0, cancelId: 2, noLink: true });
+    const r = await dialog.showMessageBox(s.win, { type: 'warning', message: 'Berkas ini dibuat di aplikasi lain', detail: 'Beberapa hal yang belum didukung Erprama Dokumen (misalnya makro, grafik, atau catatan kaki) akan hilang jika berkas aslinya ditimpa. Lebih aman menyimpan salinan.', buttons: ['Simpan salinan', 'Timpa berkas asli', 'Batal'], defaultId: 0, cancelId: 2, noLink: true });
     if (r.response === 2) return null;
     if (r.response === 0) target = null;
   }
@@ -189,7 +189,7 @@ function buildMenu() {
     ] },
     ...(mac ? [{ label: 'Edit', role: 'editMenu' }] : []),
     { label: 'Tampilan', submenu: [{ label: 'Layar penuh', role: 'togglefullscreen' }] },
-    { label: 'Bantuan', submenu: [{ label: 'Tentang Erprama Kantor', click: (_, w) => dialog.showMessageBox(w, { type: 'info', message: 'Erprama Kantor ' + app.getVersion(), detail: 'Aplikasi mandiri untuk dokumen dan spreadsheet. Tidak berafiliasi dengan Microsoft.\nDibuat dengan Electron, Tiptap, Univer, docx, dan ExcelJS. Daftar lisensi ada di folder aplikasi.', buttons: ['OK'] }) }] }
+    { label: 'Bantuan', submenu: [{ label: 'Tentang Erprama Dokumen', click: (_, w) => dialog.showMessageBox(w, { type: 'info', message: 'Erprama Dokumen ' + app.getVersion(), detail: 'Aplikasi mandiri untuk dokumen dan spreadsheet. Tidak berafiliasi dengan Microsoft.\nDibuat dengan Electron, Tiptap, Univer, docx, dan ExcelJS. Daftar lisensi ada di folder aplikasi.', buttons: ['OK'] }) }] }
   ]));
 }
 const fileArgs = (argv, cwd) => argv.slice(1).filter(a => !a.startsWith('-') && /\.\w+$/.test(a) && kindOf(a)).map(a => path.resolve(cwd, a));

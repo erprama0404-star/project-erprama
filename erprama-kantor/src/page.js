@@ -6,3 +6,5 @@ export function pageGeometry(p) {
   const top = p.top * cm, right = p.right * cm, bottom = p.bottom * cm, left = p.left * cm;
   return { width, height, top, right, bottom, left, contentWidth: width - left - right, contentHeight: height - top - bottom };
 }
+// Berkas buatan aplikasi ini, termasuk dari versi yang dulu bernama Erprama Kantor.
+export const isOwn = by => /^Erprama (Dokumen|Kantor)$/.test(by || '');
