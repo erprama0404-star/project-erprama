@@ -1,0 +1,44 @@
+:root { --ink: #1c2338; --muted: #596178; --line: #d5d9e4; --bg: #eceef3; --panel: #fff; --hover: #e8ebf3; --brand: #b8322b; --brand-soft: #f9e4e1; --navy: #1b2340; --focus: #2558c9; font-family: "Segoe UI", system-ui, Ubuntu, sans-serif; color: var(--ink); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; flex-direction: column; background: var(--bg); font-size: 13px; overflow: hidden; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.tabs { display: flex; align-items: center; gap: 2px; background: var(--navy); padding: 6px 10px 0; color: #fff; }
+.tabs .mark { font-weight: 700; margin: 0 14px 5px 4px; }
+.tabs button[role=tab] { background: none; border: 0; color: #cfd5e8; padding: 7px 14px; border-radius: 6px 6px 0 0; }
+.tabs button[role=tab]:hover { color: #fff; }
+.tabs button[aria-selected=true] { background: var(--panel); color: var(--ink); font-weight: 600; }
+.tabs .right { margin-left: auto; display: flex; gap: 6px; padding-bottom: 5px; }
+.tabs .right button { display: flex; align-items: center; gap: 6px; border: 1px solid #4b5677; background: none; color: #fff; border-radius: 5px; padding: 4px 10px; }
+.tabs .right button:hover { background: #303b61; }
+.tabs .right .main { background: var(--brand); border-color: var(--brand); }
+.tabs .right .main:hover { background: #9d2822; }
+.ribbon { background: var(--panel); border-bottom: 1px solid var(--line); padding: 7px 10px; min-height: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.ribbon[hidden] { display: none; }
+.ribbon button { display: inline-flex; align-items: center; gap: 6px; height: 32px; min-width: 32px; justify-content: center; border: 1px solid transparent; background: none; border-radius: 5px; padding: 0 7px; }
+.ribbon button:hover { background: var(--hover); }
+.ribbon button[aria-pressed=true] { background: var(--brand-soft); border-color: #dfa6a1; }
+.ribbon button:disabled { opacity: .4; cursor: default; }
+.ribbon select, .ribbon input[type=text], .ribbon input[type=number] { height: 32px; border: 1px solid var(--line); border-radius: 5px; background: #fff; padding: 0 6px; }
+.ribbon label { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); }
+.ribbon .sep { width: 1px; height: 24px; background: var(--line); margin: 0 6px; }
+.color { position: relative; }
+.color input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.color { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 5px; border-bottom: 4px solid var(--c, #111); }
+.color:hover { background: var(--hover); } .color:focus-within { outline: 2px solid var(--focus); }
+svg.i { width: 17px; height: 17px; flex: none; }
+.status { display: flex; align-items: center; gap: 18px; background: var(--panel); border-top: 1px solid var(--line); padding: 3px 12px; color: var(--muted); min-height: 28px; font-variant-numeric: tabular-nums; }
+.status .grow { flex: 1; }
+.status input[type=range] { width: 120px; accent-color: var(--brand); }
+.toast { position: fixed; bottom: 42px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 9px 16px; border-radius: 6px; z-index: 99999; max-width: 80vw; }
+dialog { border: 1px solid var(--line); border-radius: 9px; padding: 20px; min-width: 340px; color: var(--ink); box-shadow: 0 12px 40px #1b234040; }
+dialog::backdrop { background: #1b234066; }
+dialog h2 { margin: 0 0 14px; font-size: 17px; }
+dialog .row { display: grid; grid-template-columns: 130px 1fr; align-items: center; gap: 10px; margin-bottom: 10px; }
+dialog .row input:not([type=checkbox]), dialog .row select { height: 32px; border: 1px solid #aab0c2; border-radius: 5px; padding: 0 8px; width: 100%; background: #fff; }
+dialog .row input[type=checkbox] { justify-self: start; width: 17px; height: 17px; accent-color: var(--brand); }
+dialog .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.b { border: 1px solid #aab0c2; background: #fff; border-radius: 6px; padding: 7px 16px; } .b:hover { background: var(--hover); }
+.b.main { background: var(--brand); border-color: var(--brand); color: #fff; } .b.main:hover { background: #9d2822; }

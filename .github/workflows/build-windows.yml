@@ -1,0 +1,96 @@
+name: Build installer Windows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'erprama-kantor/**'
+      - '.github/workflows/build-windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: pwsh
+    working-directory: erprama-kantor
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      # Belum ada sertifikat penerbit, jadi jangan mencari sertifikat di runner.
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: erprama-kantor/package-lock.json
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      - name: Buat installer
+        run: npm run installer
+
+      - name: Periksa nama dan ukuran installer
+        id: cek
+        run: |
+          $versi = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $nama = "Erprama-Kantor-Setup-$versi.exe"
+          $file = Get-Item "release/$nama" -ErrorAction Stop
+          if ($file.Length -lt 50MB) { throw "Installer terlalu kecil: $($file.Length) byte" }
+          "nama=$nama" >> $env:GITHUB_OUTPUT
+          $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
+          "**$nama**, $([math]::Round($file.Length / 1MB)) MB`n`nSHA-256: ``$hash``" >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Simpan installer sebagai artifact
+        uses: actions/upload-artifact@v7
+        with:
+          # Tanpa ZIP: yang diunduh langsung berkas .exe
+          archive: false
+          path: erprama-kantor/release/${{ steps.cek.outputs.nama }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Uji pasang, buka, dan copot
+        timeout-minutes: 5
+        run: |
+          $p = Start-Process "release/${{ steps.cek.outputs.nama }}" -ArgumentList '/S', '/currentuser' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Pemasangan gagal, kode $($p.ExitCode)" }
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Erprama Kantor.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'Aplikasi tidak ditemukan setelah dipasang' }
+          Write-Host "Terpasang di $($exe.DirectoryName)"
+
+          $app = Start-Process $exe.FullName -PassThru
+          $judul = ''
+          foreach ($i in 1..30) {
+            Start-Sleep -Seconds 1
+            $app.Refresh()
+            if ($app.HasExited) { throw "Aplikasi langsung tertutup, kode $($app.ExitCode)" }
+            $judul = $app.MainWindowTitle
+            if ($judul) { break }
+          }
+          if ($judul -ne 'Erprama Kantor') { throw "Jendela aplikasi tidak muncul (judul: '$judul')" }
+          Write-Host "Jendela terbuka: $judul"
+          Stop-Process -Id $app.Id -Force
+          Start-Sleep -Seconds 3
+
+          $copot = Join-Path $exe.DirectoryName 'Uninstall Erprama Kantor.exe'
+          Start-Process $copot -ArgumentList '/S', '/currentuser' -Wait
+          foreach ($i in 1..30) { if (-not (Test-Path $exe.FullName)) { break }; Start-Sleep -Seconds 1 }
+          if (Test-Path $exe.FullName) { throw 'Aplikasi masih ada setelah dicopot' }
+          Write-Host 'Pencopotan berhasil'

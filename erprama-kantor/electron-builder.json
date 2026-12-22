@@ -1,0 +1,65 @@
+{
+  "appId": "id.erprama.kantor",
+  "productName": "Erprama Kantor",
+  "copyright": "Copyright © 2026 Erprama",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "main.js",
+    "preload.js",
+    "dist/**/*",
+    "package.json",
+    "!node_modules/**/*"
+  ],
+  "asar": true,
+  "electronLanguages": [
+    "id",
+    "en-US"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "build/icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Erprama Kantor",
+    "artifactName": "Erprama-Kantor-Setup-${version}.${ext}",
+    "installerLanguages": [
+      "id_ID",
+      "en_US"
+    ],
+    "differentialPackage": false
+  },
+  "extraFiles": [
+    {
+      "from": "dist/LISENSI-PIHAK-KETIGA.txt",
+      "to": "LISENSI-PIHAK-KETIGA.txt"
+    }
+  ],
+  "fileAssociations": [
+    {
+      "ext": "naskah",
+      "name": "Erprama Naskah",
+      "role": "Editor"
+    },
+    {
+      "ext": "lembar",
+      "name": "Erprama Lembar",
+      "role": "Editor"
+    }
+  ],
+  "publish": null
+}

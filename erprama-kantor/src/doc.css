@@ -1,0 +1,15 @@
+@import './ui.css';
+@import './content.css';
+#stage { flex: 1; overflow: auto; padding: 24px; }
+#paper { position: relative; margin: 0 auto; }
+#sheets { position: absolute; inset: 0; } .sheet { position: absolute; left: 0; right: 0; background: #fff; box-shadow: 0 1px 5px #1b234038; }
+.hf { position: absolute; display: flex; justify-content: space-between; font: 9pt Arial, sans-serif; color: #596178; white-space: nowrap; overflow: hidden; }
+#editor { position: relative; } .ProseMirror { outline: none; min-height: 100%; }
+.jeda { display: block; pointer-events: none; user-select: none; } span.jeda { width: 100%; }
+.ProseMirror tr.jeda td { border: 0; padding: 0; }
+.ProseMirror .pagebreak { height: 14px; border-bottom: 1px dashed #aab0c2; } .ProseMirror .pagebreak.ProseMirror-selectednode, .ProseMirror img.ProseMirror-selectednode { outline: 2px solid var(--focus); }
+.ProseMirror .tableWrapper { overflow: visible; } .selectedCell::after { content: ''; position: absolute; inset: 0; background: #2558c92e; pointer-events: none; }
+.column-resize-handle { position: absolute; right: -2px; top: 0; bottom: 0; width: 4px; background: var(--focus); pointer-events: none; } .resize-cursor { cursor: col-resize; }
+.hit { background: #ffe58a; } .hit.now { background: #ffa94d; }
+.find { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; padding: 7px 12px; background: #fff; border-bottom: 1px solid var(--line); } .find[hidden] { display: none; }
+.find input[type=text] { height: 32px; border: 1px solid #aab0c2; border-radius: 5px; padding: 0 8px; width: 180px; } .find .b { padding: 5px 10px; } #fn { min-width: 74px; color: var(--muted); }

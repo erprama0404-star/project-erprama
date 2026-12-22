@@ -1,0 +1,35 @@
+import fs from 'node:fs'; import path from 'node:path'; import { launch, saveTo, editor, ok, done, OUT } from './bantu.mjs';
+const app = await launch(); const home = await app.firstWindow(); await home.waitForSelector('.make button'); await home.screenshot({ path: OUT + '/home.png' });
+await home.click('.make button:nth-child(1)'); const p = await editor(app, 'doc.html'); const f = OUT + '/uji.docx'; await saveTo(app, f);
+await p.click('.ProseMirror'); await p.keyboard.type('Judul Laporan'); await p.selectOption('select[title=Gaya]', '1'); await p.keyboard.press('Enter');
+await p.keyboard.type('Teks '); await p.click('button[title^=Tebal]'); await p.keyboard.type('tebal'); await p.click('button[title^=Tebal]'); await p.keyboard.type(' biasa'); await p.keyboard.press('Enter');
+ok(await p.evaluate(() => __ek.editor.getHTML().includes('<strong>tebal</strong>')), 'tombol tebal'); ok((await p.title()) && /•/.test(await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].getTitle())), 'judul menandai belum disimpan');
+const png = 'data:image/png;base64,' + fs.readFileSync('build/icon.png', 'base64');
+await p.evaluate(png => {
+  const t = (s, ...m) => ({ type: 'text', text: s, marks: m }), P = (s, a) => ({ type: 'paragraph', attrs: a, content: [].concat(s) }), li = (...c) => ({ type: 'listItem', content: c });
+  const cell = (s, a = {}) => ({ type: 'tableCell', attrs: { colspan: 1, rowspan: 1, ...a }, content: [P(t(s))] });
+  __ek.editor.commands.insertContent([
+    P([t('Merah besar', { type: 'textStyle', attrs: { color: '#cc0000', fontSize: '18pt', fontFamily: 'Georgia' } }), t(' miring', { type: 'italic' }), t(' x'), t('2', { type: 'superscript' }), t(' stabilo', { type: 'highlight', attrs: { color: '#ffef7a' } }), t(' tautan', { type: 'link', attrs: { href: 'https://example.com/' } })], { textAlign: 'center' }),
+    P(t('Spasi ganda menjorok. '.repeat(20)), { textAlign: 'justify', lineHeight: 2, firstLine: true }), P(t('Inden dua'), { indent: 2 }),
+    { type: 'orderedList', content: [li(P(t('Satu')), { type: 'bulletList', content: [li(P(t('Anak')))] }), li(P(t('Dua')))] },
+    { type: 'table', content: [{ type: 'tableRow', content: [cell('Gabungan', { colspan: 2, background: '#ffeecc' }), cell('C', { rowspan: 2 })] }, { type: 'tableRow', content: [cell('A'), cell('B')] }] },
+    { type: 'paragraph', content: [{ type: 'image', attrs: { src: png, width: 120 } }] }, { type: 'pageBreak' }, P(t('Halaman dua')),
+    ...Array.from({ length: 14 }, (_, i) => P(t(`Paragraf ${i + 1}. ` + 'Kalimat panjang untuk menguji pergantian halaman di tengah paragraf. '.repeat(9))))
+  ]); __ek.setPage({ header: 'Kepala', footer: 'Kaki', pageNumber: true, left: 3 });
+}, png);
+await p.waitForTimeout(700); const lay = () => p.evaluate(() => { const s = [...document.querySelectorAll('.sheet')].map(e => e.getBoundingClientRect()), g = 2.54 * 96 / 2.54; const out = []; const w = document.createTreeWalker(document.querySelector('.ProseMirror'), 4); while (w.nextNode()) { const r = document.createRange(); r.selectNodeContents(w.currentNode); for (const q of r.getClientRects()) if (q.width > 1 && !s.some(b => q.top >= b.top + g - 3 && q.bottom <= b.bottom - g + 3)) out.push([Math.round(q.top - s[0].top), w.currentNode.data.slice(0, 20)]); } return { n: s.length, out }; });
+let l = await lay(); ok(l.n >= 3, 'dokumen terbagi halaman: ' + l.n); ok(!l.out.length, 'tidak ada baris di luar margin', JSON.stringify(l.out.slice(0, 5)));
+await p.screenshot({ path: OUT + '/doc1.png' }); await p.evaluate(() => { document.querySelector('#stage').scrollTop = 1500; }); await p.screenshot({ path: OUT + '/doc2.png' });
+await p.evaluate(() => { document.querySelector('#stage').scrollTop = 0; });
+await p.keyboard.press('Control+f'); await p.fill('#fq', 'halaman'); ok(/1 dari \d+/.test(await p.textContent('#fn')), 'cari: ' + await p.textContent('#fn')); await p.fill('#fr', 'lembaran'); await p.click('#fall'); ok(!(await p.evaluate(() => /halaman/i.test(__ek.editor.getText()))), 'ganti semua'); await p.click('#fx'); await p.evaluate(() => __ek.editor.commands.undo()); ok(await p.evaluate(() => /halaman/.test(__ek.editor.getText())), 'urungkan');
+ok(await p.evaluate(() => __ek.flow.run('save')) === true && fs.existsSync(f), 'simpan .docx');
+const cmp = await p.evaluate(async () => { const a = __ek.editor.getJSON(), b = (await __ek.fromDocx(await __ek.serialize('docx'))); const dif = []; const nz = o => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => v != null && v !== false && v !== 0 && !['height', 'title', 'type', 'align', 'target', 'rel', 'class', 'start'].includes(k)).sort());
+  const walk = (x, y, p) => { if (dif.length > 12) return; if (!x || !y || x.type !== y.type) return dif.push(p + ':' + x?.type + '/' + y?.type); if (x.text !== y.text) dif.push(p + ' teks ' + x.text + '|' + y.text); const at = z => { const n = nz(z.attrs); if (n.src) n.src = 'x'; delete n.colwidth; if (n.textAlign === 'left') delete n.textAlign; return JSON.stringify(n); }; if (at(x) !== at(y)) dif.push(p + at(x) + ' != ' + at(y)); const mk = z => JSON.stringify((z.marks || []).map(m => [m.type, nz(m.attrs)]).sort()); if (mk(x) !== mk(y)) dif.push(p + ' ' + x.text + mk(x) + mk(y)); const A = x.content || [], B = y.content || []; if (A.length !== B.length) dif.push(p + ' jumlah ' + A.length + '/' + B.length); A.forEach((c, i) => B[i] && walk(c, B[i], p + '/' + i)); };
+  const s = __ek.editor.schema; walk(a, s.nodeFromJSON(b.json).toJSON(), ''); return { dif, page: b.page, own: b.own }; });
+ok(!cmp.dif.length, 'isi sama setelah simpan-buka docx', '\n' + cmp.dif.join('\n')); ok(cmp.own && cmp.page.header === 'Kepala' && cmp.page.pageNumber && cmp.page.footer === 'Kaki' && cmp.page.left === 3, 'pengaturan halaman ikut', JSON.stringify(cmp.page));
+await saveTo(app, OUT + '/uji.pdf'); await p.evaluate(() => __ek.flow.run('pdf')); ok(fs.existsSync(OUT + '/uji.pdf'), 'ekspor PDF'); fs.writeFileSync(OUT + '/hal.txt', String((await lay()).n));
+await saveTo(app, OUT + '/uji.naskah'); ok(await p.evaluate(() => __ek.flow.run('save-as')), 'simpan .naskah');
+// pemulihan: ubah, tunggu cadangan, matikan paksa
+await p.click('.ProseMirror'); await p.keyboard.type('BELUMDISIMPAN'); await p.waitForTimeout(11000); const rec = path.join(app.ud, 'pemulihan'); ok(fs.readdirSync(rec).length === 1, 'cadangan otomatis tertulis');
+const errs = app.errs, ud = app.ud; app.process().kill('SIGKILL'); const { relaunch } = await import('./bantu.mjs'); await new Promise(r => setTimeout(r, 800)); const app2 = await relaunch(ud); const h2 = await app2.firstWindow(); await h2.waitForSelector('#rec li .open'); ok((await h2.locator('#recent li .open').count()) === 2, 'daftar terbaru'); await h2.click('#rec li .open'); const p2 = await editor(app2, 'doc.html'); ok(await p2.evaluate(() => __ek.editor.getText().includes('BELUMDISIMPAN')), 'pulih setelah aplikasi mati'); await app2.evaluate(({ dialog }) => { dialog.showMessageBoxSync = () => 1; }); await app2.close();
+ok(!errs.length, 'tanpa galat konsol', errs.slice(0, 5).join('\n')); done(); process.exit();
