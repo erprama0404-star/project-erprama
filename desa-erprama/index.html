@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Desa Erprama</title>
+<meta name="claude:search" content="Desa Erprama, game bertani 2D santai berlatar desa Indonesia. Pemain mencangkul, menanam, menyiram, memanen, merawat ternak, berteman dengan lima warga, lalu meningkatkan alat dan rumah melewati musim kemarau dan hujan. Tampilan dari atas dengan gambar ceria, bisa dimainkan di HP atau laptop. Termasuk genre simulasi pertanian atau farming sim.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#173528;--mute:#4d6a5b;--daun:#1f6b45;--tua:#123f2b;--cabai:#c8321f;--padi:#ffd54a;--kertas:#fff;--garis:#cfe0d5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#2e7a4b;color:var(--ink);font:500 16px/1.4 "Baloo 2","Trebuchet MS",system-ui,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+#layar{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#atas{position:fixed;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 0;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+#atas>*{pointer-events:auto}
+.papan{background:var(--tua);color:#fff;border-radius:12px;padding:5px 12px;line-height:1.25;box-shadow:0 3px 0 #0a2519}
+#jam{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+#uang{color:var(--padi);font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+#kal,#cuaca{font-size:14px}
+#tenagaw{height:9px;width:92px;background:#0a2519;border-radius:9px;overflow:hidden;margin:4px 0 3px}
+#tenaga{height:100%;background:#7bd66b;border-radius:9px}
+#menu{margin-left:auto;display:flex;gap:6px}
+#menu button{height:44px;padding:0 13px;border:0;border-radius:12px;background:var(--tua);color:#fff;font-weight:700;box-shadow:0 3px 0 #0a2519}
+#menu button:hover{background:#1c5a3e}
+#bawah{position:fixed;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+#petunjuk{background:#fff;color:var(--ink);border-radius:20px;padding:4px 14px;font-weight:700;box-shadow:0 2px 0 #0002;max-width:92vw;text-align:center}
+#petunjuk:empty{display:none}
+#alat{display:flex;gap:5px;background:var(--tua);border-radius:14px;padding:6px;max-width:calc(100vw - 16px);overflow-x:auto;pointer-events:auto;box-shadow:0 3px 0 #0a2519;scrollbar-width:none}
+#alat button{flex:none;position:relative;width:64px;height:58px;border:2px solid transparent;border-radius:10px;background:#1c5a3e;color:#fff;font-size:13px;line-height:1;padding:2px 0 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+#alat button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--padi)}
+#alat canvas{width:34px;height:34px}
+#alat i{position:absolute;right:3px;top:1px;font-style:normal;font-weight:800;font-size:13px;background:var(--cabai);color:#fff;border-radius:8px;padding:2px 5px}
+#aksi{position:fixed;right:18px;bottom:calc(118px + env(safe-area-inset-bottom,0px));width:82px;height:82px;border-radius:50%;border:4px solid #fff;background:var(--cabai);color:#fff;font-weight:800;font-size:18px;box-shadow:0 5px 0 #7d1b0f}
+#aksi:active{transform:translateY(4px);box-shadow:0 1px 0 #7d1b0f}
+#stik{position:fixed;left:18px;bottom:calc(112px + env(safe-area-inset-bottom,0px));width:112px;height:112px;border-radius:50%;background:#123f2b88;border:3px solid #ffffff99;touch-action:none;display:none}
+#stik b{position:absolute;left:32px;top:32px;width:42px;height:42px;border-radius:50%;background:#fff}
+@media(pointer:coarse){#stik{display:block}}
+#pesan{position:fixed;left:50%;top:92px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(92vw,440px)}
+#pesan div{background:#fff;border-radius:12px;padding:7px 15px;font-weight:700;box-shadow:0 3px 0 #0003;text-align:center}
+dialog{border:0;border-radius:18px;padding:0;width:min(94vw,540px);max-height:min(86dvh,700px);color:var(--ink);background:var(--kertas);box-shadow:0 10px 0 #0a251966;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0a2519a6}
+dialog header{display:flex;align-items:center;gap:12px;background:var(--daun);color:#fff;padding:10px 12px 10px 18px}
+dialog h2{margin:0;font-size:22px;line-height:1.15;font-weight:800;flex:1}
+dialog header canvas{width:52px;height:52px;background:#cdebd2;border-radius:12px;flex:none;margin-left:-6px}
+#tutup{width:44px;height:44px;border:0;border-radius:12px;background:var(--tua);color:#fff;font-size:22px;font-weight:800;line-height:1}
+#isi{padding:14px 18px 18px;overflow-y:auto;user-select:text}
+#isi p{margin:0 0 10px}#isi h3{font-size:17px;margin:14px 0 6px;line-height:1.2}
+.br{display:grid;grid-template-columns:40px 1fr auto;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--garis)}
+.br canvas{width:40px;height:40px}.br small{display:block;color:var(--mute);font-size:14px;line-height:1.25}.br b{line-height:1.2}
+.br .k{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.t{min-height:44px;border:0;border-radius:11px;padding:4px 14px;background:var(--daun);color:#fff;font-weight:700}
+.t:hover{background:var(--tua)}.t.m{background:var(--cabai)}.t.m:hover{background:#9c2414}.t.p{background:#e3efe7;color:var(--ink)}.t.p:hover{background:#cfe0d5}.t:disabled{background:#dfe5e1;color:#66756c;cursor:default}
+.baris{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hati{height:12px;border-radius:9px;background:#e3efe7;overflow:hidden;margin:4px 0 12px}.hati i{display:block;height:100%;background:var(--cabai)}
+#isi textarea{width:100%;height:84px;font:14px monospace;border:2px solid var(--garis);border-radius:10px;padding:8px}
+.selesai b{text-decoration:line-through;color:var(--mute)}
+#judul{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px max(5vh,28px);text-align:center;color:#fff}
+#judul canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#judul h1{position:absolute;top:9vh;left:0;right:0;margin:0;font-size:clamp(46px,11vw,96px);line-height:.95;font-weight:800;color:#fff;-webkit-text-stroke:10px #123f2b;paint-order:stroke fill}
+#judul p{margin:0 0 14px;max-width:34em;background:#123f2b;border-radius:14px;padding:8px 16px}
+#judul .baris{justify-content:center;margin:0}#judul .t{min-height:56px;font-size:20px;padding:4px 28px;box-shadow:0 4px 0 #0a2519}
+[hidden]{display:none!important}
+@media(max-width:560px){#menu{flex:none;flex-direction:column}#pesan{top:158px}.papan{padding:4px 9px}#jam,#uang{font-size:17px}#kal,#cuaca{font-size:13px}#tenagaw{width:72px}}
+</style></head><body>
+<canvas id="layar" aria-label="Peta desa. Gerak dengan panah atau WASD, aksi dengan spasi atau E."></canvas>
+<div id="hud" hidden>
+<div id="atas"><div class="papan"><div id="jam"></div><div id="kal"></div></div><div class="papan"><div id="uang"></div><div id="tenagaw" role="img" aria-label="Tenaga"><div id="tenaga"></div></div><div id="cuaca"></div></div>
+<div id="menu"><button id="b-tas">Tas</button><button id="b-tujuan">Tujuan</button><button id="b-lain">Menu</button></div></div>
+<div id="stik" aria-hidden="true"><b></b></div><button id="aksi">Aksi</button>
+<div id="bawah"><div id="petunjuk" aria-live="polite"></div><div id="alat" role="toolbar" aria-label="Alat dan bibit"></div></div>
+</div>
+<div id="judul"><canvas id="poster" aria-hidden="true"></canvas><h1>Desa<br>Erprama</h1><p>Hidupkan lagi kebun Kakek, rawat ternak, dan jadi bagian dari desa.</p><div class="baris"><button class="t m" id="lanjut" hidden>Lanjutkan</button><button class="t m" id="baru">Mulai bertani</button></div></div>
+<div id="pesan" role="status"></div>
+<dialog id="dlg" aria-labelledby="dj"><header><canvas id="dw" width="104" height="104" hidden></canvas><h2 id="dj"></h2><button id="tutup" aria-label="Tutup">×</button></header><div id="isi"></div></dialog>
+<script src="data.js"></script><script src="gambar.js"></script><script src="game.js"></script>
+</body></html>
